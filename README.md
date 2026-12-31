@@ -2,7 +2,7 @@
 
 一款 Windows 桌面鼠标跟随工具。选几只动物组成小队，它们会排队跟着鼠标跑，响应点击和滚轮，闲下来还会打盹。整支队伍可以随时在平面和 3D 画风之间切换。
 
-[下载 Windows 免安装版](https://github.com/hjl668877/Paw-Paradise/releases/latest)
+[下载 Windows 免安装版](https://github.com/hjl668877/Paw-Paradise-Cursor/releases/latest) · [MIT 许可证](LICENSE)
 
 ![平面和 3D 画风对比：腊肠狗带队追着骨头光标跑](docs/demo.gif)
 
@@ -31,3 +31,16 @@
 在 Windows 上运行 `src\build.cmd`。脚本使用系统 .NET Framework 的 C# 编译器，将 `PawParadise.exe` 生成到 `src` 目录。无需下载第三方库。
 
 项目想法受 [CatCursor](https://play.catcursor.space/#play) 启发。动物造型与光标由本项目代码绘制。
+
+## 许可证
+
+项目源代码采用 [MIT 许可证](LICENSE)。你可以使用、修改、分发及商用；分发时须保留版权与许可声明。完整条款以 `LICENSE` 文件为准。下方的社交账号二维码及平台标识不在此授权范围内。
+
+## 关注我
+
+欢迎在小红书和抖音关注 **小棵AI设计不打烊**。用对应的 App 扫码，或直接搜索下方的账号号码。
+
+| 小红书 | 抖音 |
+|:---:|:---:|
+| <a href="docs/accounts/xiaohongshu-qr.png"><img src="docs/accounts/xiaohongshu-qr.png" width="236" alt="小棵AI设计不打烊的小红书二维码"></a> | <a href="docs/accounts/douyin-qr.png"><img src="docs/accounts/douyin-qr.png" width="236" alt="小棵AI设计不打烊的抖音二维码"></a> |
+| 小红书号：`1437093882` | 抖音号：`96248718650` |
