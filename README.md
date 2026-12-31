@@ -1,5 +1,7 @@
 # 爪子乐园 · Paw Paradise
 
+简体中文 · [English](README.en.md)
+
 一款 Windows 桌面鼠标跟随工具。选几只动物组成小队，它们会排队跟着鼠标跑，响应点击和滚轮，闲下来还会打盹。整支队伍可以随时在平面和 3D 画风之间切换。
 
 [下载 Windows 免安装版](https://github.com/hjl668877/Paw-Paradise-Cursor/releases/latest) · [MIT 许可证](LICENSE)
