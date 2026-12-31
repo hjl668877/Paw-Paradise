@@ -8,6 +8,29 @@ Paw Paradise brings a little parade of animals to your Windows desktop. They fol
 
 ![2D and 3D animation comparison: a dachshund leads the team after a bone-shaped cursor](docs/demo.gif)
 
+## Long-term progression: Companion journal
+
+> This section describes the **v1.3.0 local preview**. The portable app on GitHub Releases does not yet include it.
+
+Open **陪伴手册** (Companion journal) from Settings or the tray menu to see each pet's time together, level, and rewards. Select a pet and choose **只让它跟随** (Follow solo) to spend time with just that pet.
+
+Each pet on the team earns one point per minute, up to 120 points per local calendar day. Active time is still recorded after the daily cap, and progress carries over to the next day without a streak requirement. The clock stops when you pause, lock the screen, put the computer to sleep, quit, or remain inactive for five minutes.
+
+| Current level | Points to the next level | Days at 120 points per day |
+|:---|---:|---:|
+| Lv.1–5 | 360 | 3 |
+| Lv.6–10 | 480 | 4 |
+| Lv.11–15 | 600 | 5 |
+| Lv.16–20 | 720 | 6 |
+
+The cost per level goes up by 120 points every five levels, and **there is no final level**. A pet starting at Lv.1 can reach Lv.50 in 365 days at 120 points per day. Every fifth level earns a numbered medal.
+
+Hearts, daisies, crowns, and rainbows unlock at levels 2, 3, 5, and 8, respectively. You can preview locked effects in the journal. Turn on **点击互动** (Click effects) to see them on the desktop.
+
+Progress is saved locally and shared across 2D and 3D. The first import from the v1.2.0 preview keeps time together, earned levels, unlocked effects, and equipped effects. Points toward the next level restart at zero, and the old save file stays intact.
+
+[![Example progress and a medal for a lop-eared rabbit](docs/companions.png)](docs/companions.png)
+
 ## Settings
 
 | 3D | 2D |
@@ -34,11 +57,13 @@ On Windows, run `src\build.cmd`. It uses the system .NET Framework C# compiler a
 
 The project was inspired by [CatCursor](https://play.catcursor.space/#play). The animals and cursors are drawn by the project’s own code.
 
+Original creator: @Big Lee on Xiaohongshu (ID: `233606072`).
+
 ## License
 
 The source code is available under the [MIT License](LICENSE). You can use, modify, and distribute it, including commercially, as long as you retain the copyright and license notices when distributing it. See `LICENSE` for the full terms. The social account QR codes and platform logos below are outside the scope of this license.
 
-## Follow the creator
+## Social accounts
 
 Find **小棵AI设计不打烊** on Xiaohongshu and Douyin. Scan each code with the matching app, or search by account ID.
 
