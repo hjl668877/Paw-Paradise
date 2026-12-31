@@ -53,7 +53,8 @@ internal sealed class Dashboard:Ink {
     public void Draw(bool paused,bool hotkey,int over,int focus,float time,Team demo,bool active,int drag,int insertion,int focusX,int focusY){
         hover=over;g.Clear(paper);
         Round(C(0xffe6bd),24,18,38,38,13);Tiny(0,43,52,.415f,1);
-        Text("动物小队",73,36,22,ink,true);
+        Text("爪子乐园",73,28,22,ink,true);
+        Text("Paw Paradise",74,50,11,muted);
         Round(soft,282,17,180,38,13);
         for(int i=0;i<2;i++){
             bool selected=o.flat==(i==0);int x=285+i*87;
@@ -124,7 +125,7 @@ internal sealed class Panel:Form {
     float ui=1,time;int hover=-1,pressed=-1,focus=-1,drag=-1,insert=-1;bool moving,active,held;Point point,offset;
     static readonly Rectangle field=new Rectangle(24,72,696,160);
     public Panel(Options opt,Desktop d,Icon icon){
-        o=opt;desk=d;Icon=icon;Text="动物小队 · 设置";FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;
+        o=opt;desk=d;Icon=icon;Text=AppInfo.Name+" · 设置";FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;
         AutoScaleMode=AutoScaleMode.None;DoubleBuffered=true;BackColor=Dashboard.paper;KeyPreview=true;
     }
     protected override CreateParams CreateParams{get{var p=base.CreateParams;p.ClassStyle|=0x20000;return p;}}

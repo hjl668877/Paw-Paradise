@@ -7,6 +7,9 @@ using System.Windows.Forms;
 using Timer=System.Windows.Forms.Timer;
 
 namespace Parade {
+internal static class AppInfo {
+    public const string Name="爪子乐园 Paw Paradise";
+}
 internal sealed class App:ApplicationContext {
     readonly Options o=new Options();readonly Desktop desk;readonly Panel panel;
     readonly NotifyIcon tray;readonly ContextMenuStrip menu;readonly ToolStripMenuItem pause;readonly Icon icon;
@@ -33,7 +36,7 @@ internal sealed class App:ApplicationContext {
             styles[i].Click+=delegate{ChoosePointer(id);};sub.DropDownItems.Add(styles[i]);
         }
         menu.Items.Add(sub);menu.Items.Add(new ToolStripSeparator());
-        menu.Items.Add("退出动物小队",null,delegate{ExitThread();});
+        menu.Items.Add("退出爪子乐园",null,delegate{ExitThread();});
         tray=new NotifyIcon{Icon=icon,Visible=true,ContextMenuStrip=menu};
         tray.MouseClick+=delegate(object s,MouseEventArgs e){if(e.Button==MouseButtons.Left)panel.Open();};
         Sync();if(!smoke){panel.Open();if(o.cursor>0&&!ChoosePointer(o.cursor)){o.cursor=0;Sync();}}else panel.Pick(4);
@@ -43,7 +46,7 @@ internal sealed class App:ApplicationContext {
         flatItem.Checked=o.flat;volumeItem.Checked=!o.flat;
         for(int i=0;i<styles.Length;i++)styles[i].Checked=o.cursor==i;
         pause.Text=(desk.Paused?"继续跟随":"暂停跟随")+(desk.Hotkey?"    Ctrl+Alt+F9":"");
-        tray.Text="动物小队 · "+(o.flat?"平面":"3D")+" · "+(desk.Paused?"已暂停":"跟随中");panel.Invalidate();
+        tray.Text=AppInfo.Name+" · "+(o.flat?"平面":"3D")+" · "+(desk.Paused?"已暂停":"跟随中");panel.Invalidate();
     }
     void ChooseStyle(bool flat){
         if(flat==o.flat)return;
@@ -52,7 +55,7 @@ internal sealed class App:ApplicationContext {
     bool ChoosePointer(int id){
         if(!pointer.Choose(desk.Paused?0:id)){
             if(smoke)throw new Exception("Cursor resource or hotspot failure");
-            tray.ShowBalloonTip(3500,"动物小队","光标没有切换成功，请重试。",ToolTipIcon.Info);
+            tray.ShowBalloonTip(3500,AppInfo.Name,"光标没有切换成功，请重试。",ToolTipIcon.Info);
             return false;
         }
         if(o.cursor!=id){o.cursor=id;if(!smoke)o.SavePointer();}
@@ -101,7 +104,7 @@ internal static class Program{
             bool first;using(var ev=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\PawParade.UI.Duo"+(smoke?".Check":""),out first)){
                 if(!first){ev.Set();return;}using(var app=new App(ev,smoke))Application.Run(app);
             }
-        }catch(Exception ex){if(smoke){File.WriteAllText("DuoCheck.txt",ex.ToString());Environment.ExitCode=1;}else MessageBox.Show(ex.Message,"动物小队",MessageBoxButtons.OK,MessageBoxIcon.Error);}
+        }catch(Exception ex){if(smoke){File.WriteAllText("DuoCheck.txt",ex.ToString());Environment.ExitCode=1;}else MessageBox.Show(ex.Message,AppInfo.Name,MessageBoxButtons.OK,MessageBoxIcon.Error);}
     }
 }
 }
