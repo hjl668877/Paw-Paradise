@@ -5,6 +5,10 @@ using System.Drawing;
 
 namespace Parade {
 internal sealed class Options {
+    public readonly Bonds bonds;
+    public Options():this(null){}
+    public Options(string path):this(path,()=>DateTime.Now){}
+    internal Options(string path,Func<DateTime> localNow){bonds=new Bonds(path,localNow);}
     public readonly List<int> ids=new List<int>{0,4,6};
     public int size=1,speed=1,cursor=0;public bool clicks=true,nap=true,flat;
     public float Scale{get{return size==0?.59f:size==1?.79f:1.06f;}}

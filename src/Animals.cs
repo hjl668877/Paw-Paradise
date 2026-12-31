@@ -248,11 +248,13 @@ internal sealed class Sprites:IDisposable {
     readonly Dictionary<int,Bitmap> cache=new Dictionary<int,Bitmap>();
     readonly Queue<int> fifo=new Queue<int>();
     public void Set(float k,bool flatStyle=false){if(k==size&&flatStyle==flat)return;Dispose();size=k;flat=flatStyle;}
-    public Bitmap Get(int id,Act act,int frame,int yaw,int lead=0){
+    public Bitmap Get(int id,Act act,int frame,int yaw,int lead=0,int effect=0){
         if(flat){yaw=yaw<0?-1:1;lead=0;}
-        int key=((((id*8+(int)act)*16+frame)*32+(yaw&31))*7+lead+3);
+        if(act!=Act.Left&&act!=Act.Right&&act!=Act.Cheer)effect=0;
+        int key=((((id*8+(int)act)*16+frame)*32+(yaw&31))*7+lead+3)*Bonds.Effects.Length+effect;
         Bitmap b;if(cache.TryGetValue(key,out b))return b;
         b=flat?FlatFrames.Render(id,act,frame,yaw,size):(id==Animal.Dog?dogModel:model).Render(id,act,frame,yaw,lead,size);
+        if(effect!=0)Flourish.Add(b,id,frame,yaw,size,effect,flat);
         used+=4L*b.Width*b.Height;
         while(cache.Count>0&&(cache.Count>=1150||used>33554432)){int old=fifo.Dequeue();var bmp=cache[old];used-=4L*bmp.Width*bmp.Height;bmp.Dispose();cache.Remove(old);}
         cache.Add(key,b);fifo.Enqueue(key);return b;

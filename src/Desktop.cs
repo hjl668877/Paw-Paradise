@@ -15,8 +15,8 @@ internal sealed class Layer:NativeWindow,IDisposable {
         if(pixels==IntPtr.Zero)throw new InvalidOperationException("无法创建透明画布");
         prior=Win.SelectObject(dc,dib);bitmap=new Bitmap(w,h,w*4,PixelFormat.Format32bppPArgb,pixels);graphics=Graphics.FromImage(bitmap);
     }
-    public void Paint(Walker w,Sprites atlas,float scale){
-        Bitmap image=atlas.Get(w.id,w.act,w.frame,w.yaw,w.lead);
+    public void Paint(Walker w,Sprites atlas,float scale,int effect){
+        Bitmap image=atlas.Get(w.id,w.act,w.frame,w.yaw,w.lead,effect);
         Point at=new Point((int)Math.Round(w.x-image.Width*.5f),(int)Math.Round(w.y-Sprites.Y*scale));
         if(visible&&location==at&&last==image)return;
         if(size!=image.Size)Allocate(image.Width,image.Height);
@@ -62,7 +62,7 @@ internal sealed class Desktop:NativeWindow,IDisposable {
         if(!rawMouse){if(l&&!left||r&&!right)team.Tap(r?Act.Right:Act.Left);if(mid&&!middle)team.Tap(Act.Cheer);}
         left=l;right=r;middle=mid;
         float scale=o.Scale*dpi;atlas.Set(scale,o.flat);team.Tick(dt,p.X,p.Y,screen,scale,o,l||r);
-        for(int i=layers.Length-1;i>=0;i--){if(i<team.Count)layers[i].Paint(team.members[i],atlas,scale);else layers[i].Hide();}
+        for(int i=layers.Length-1;i>=0;i--){if(i<team.Count)layers[i].Paint(team.members[i],atlas,scale,o.bonds.Effect(team.members[i].id));else layers[i].Hide();}
         Presented=Math.Max(Presented,team.Count);
         return team.IsAsleep?46:team.IsMoving?15:29;
     }

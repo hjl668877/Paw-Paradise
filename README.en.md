@@ -10,7 +10,7 @@ Paw Paradise brings a little parade of animals to your Windows desktop. They fol
 
 ## Long-term progression: Companion journal
 
-> This section describes the **v1.3.0 local preview**. The portable app on GitHub Releases does not yet include it.
+Long-term progression is included in the **v1.4.0** release.
 
 Open **陪伴手册** (Companion journal) from Settings or the tray menu to see each pet's time together, level, and rewards. Select a pet and choose **只让它跟随** (Follow solo) to spend time with just that pet.
 
@@ -27,7 +27,7 @@ The cost per level goes up by 120 points every five levels, and **there is no fi
 
 Hearts, daisies, crowns, and rainbows unlock at levels 2, 3, 5, and 8, respectively. You can preview locked effects in the journal. Turn on **点击互动** (Click effects) to see them on the desktop.
 
-Progress is saved locally and shared across 2D and 3D. The first import from the v1.2.0 preview keeps time together, earned levels, unlocked effects, and equipped effects. Points toward the next level restart at zero, and the old save file stays intact.
+Progress is saved locally and shared across 2D and 3D. Saves from the v1.3.0 preview carry over. The first import from v1.2.0 keeps time together, earned levels, and unlocked or equipped effects. Points toward the next level restart at zero, and the old save file stays intact.
 
 [![Example progress and a medal for a lop-eared rabbit](docs/companions.png)](docs/companions.png)
 
@@ -50,6 +50,10 @@ You can have one to eight animals at once: a lionhead rabbit, an Angora rabbit, 
 Click **收起到托盘** (Minimize to tray) to keep the animals on your desktop. Press `Ctrl + Alt + F9` to pause or resume, or right-click the tray icon. Choosing **默认** (Default), pausing, or quitting restores your previous system arrow. Text-editing and window-resize cursors keep their usual shapes.
 
 If an older version is running, quit it from its tray menu first. The release also includes a standalone `.cur` pack for use outside Paw Paradise; all six cursor options are already available in the app.
+
+## Check for updates
+
+Click **检查更新** (Check for updates) at the bottom of Settings or in the tray menu. The window shows your installed version and the published GitHub version. If a newer version is available, click **前往下载** (Download) to open its release page. Download `PawParadise.exe`, quit the running copy, then launch the new file. Settings and companion saves stay on your device.
 
 ## Build from source
 
